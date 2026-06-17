@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import styles from "./Navbar.module.css";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Globe, User } from "lucide-react";
-import styles from "./Navbar.module.css";
 import Image from "next/image";
 
 import { useLanguage } from "@/context/LanguageContext";
@@ -15,29 +17,40 @@ export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
     const { language, toggleLanguage } = useLanguage();
     const t = translations[language].navbar;
+    const navRef = useRef(null);
 
     useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 50);
+        gsap.registerPlugin(ScrollTrigger);
+        const handleScroll = () => setIsScrolled(window.scrollY > 50);
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        const handleResize = () => ScrollTrigger.refresh();
+        window.addEventListener("resize", handleResize);
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+            window.removeEventListener("resize", handleResize);
         };
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    // Prevent scrolling when menu is open
+    useEffect(() => {
+        if (navRef.current) {
+            gsap.fromTo(navRef.current,
+                { y: -30, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }
+            );
+        }
+    }, []);
+
     useEffect(() => {
         if (menuOpen) {
             document.body.style.overflow = "hidden";
         } else {
             document.body.style.overflow = "";
         }
-        return () => {
-            document.body.style.overflow = "";
-        };
+        return () => { document.body.style.overflow = ""; };
     }, [menuOpen]);
 
     return (
-        <nav className={`${styles.navbar} ${isScrolled ? styles.scrolled : ""}`}>
+        <nav ref={navRef} className={`${styles.navbar} ${isScrolled ? styles.scrolled : ""}`}>
             <div className={`container ${styles.navContainer}`}>
                 <Link href="#inicio" className={styles.logo} onClick={() => setMenuOpen(false)}>
                     <Image
@@ -50,9 +63,7 @@ export default function Navbar() {
                     />
                 </Link>
 
-                {/* Navbar Action Icons (Unified for all screens) */}
                 <div className={styles.navActions}>
-                    {/* Language Switcher (Globe Icon) */}
                     <button 
                         onClick={toggleLanguage} 
                         className={styles.actionIconButton} 
@@ -63,7 +74,6 @@ export default function Navbar() {
                         <span className={styles.langText}>{language.toUpperCase()}</span>
                     </button>
 
-                    {/* Client Portal (User Silhouette) */}
                     <a 
                         href="https://app.adrielssystems.com" 
                         target="_blank" 
@@ -75,7 +85,6 @@ export default function Navbar() {
                         <User size={22} />
                     </a>
 
-                    {/* Menu Toggle (Three lines) */}
                     {!menuOpen && (
                         <button
                             className={styles.menuToggle}
@@ -88,11 +97,9 @@ export default function Navbar() {
                 </div>
             </div>
 
-            {/* Menu Overlay / Sidebar Drawer */}
             <AnimatePresence>
                 {menuOpen && (
                     <>
-                        {/* Backdrop with blur */}
                         <motion.div
                             className={styles.backdrop}
                             initial={{ opacity: 0 }}
@@ -100,8 +107,6 @@ export default function Navbar() {
                             exit={{ opacity: 0 }}
                             onClick={() => setMenuOpen(false)}
                         />
-
-                        {/* Drawer content */}
                         <motion.div
                             className={styles.drawer}
                             initial={{ x: "100%" }}
@@ -119,7 +124,6 @@ export default function Navbar() {
                                     <X size={24} />
                                 </button>
                             </div>
-
                             <div className={styles.drawerLinks}>
                                 {t.items.map((link, idx) => (
                                     <motion.div
@@ -138,7 +142,6 @@ export default function Navbar() {
                                     </motion.div>
                                 ))}
                             </div>
-
                             <div className={styles.drawerFooter}>
                                 <a 
                                     href="https://app.adrielssystems.com" 

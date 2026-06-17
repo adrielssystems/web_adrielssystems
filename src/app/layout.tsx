@@ -21,14 +21,7 @@ export const metadata: Metadata = {
     description: "Transformamos tu negocio con tecnología de vanguardia. Hosting, desarrollo y consultoría IT.",
     url: "https://adrielssystems.com",
     siteName: "Adriel's Systems",
-    images: [
-      {
-        url: "https://adrielssystems.com/og-image.jpg", // Asegúrate de tener esta imagen o cambiar la ruta
-        width: 1200,
-        height: 630,
-        alt: "Adriel's Systems - Innovación Digital"
-      }
-    ],
+    images: [{ url: "https://adrielssystems.com/og-image.jpg", width: 1200, height: 630, alt: "Adriel's Systems - Innovación Digital" }],
     locale: "es_ES",
     type: "website",
   },
@@ -36,23 +29,19 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Adriel's Systems | Innovación Digital",
     description: "Soluciones tecnológicas a tu medida. Más de 20 años de experiencia.",
-    images: ["https://adrielssystems.com/og-image.jpg"], // Igual aquí
+    images: ["https://adrielssystems.com/og-image.jpg"],
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+    googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 },
   },
 };
 
 import Chatbot from "@/components/ui/Chatbot";
-
+import SmoothScrollProvider from "@/components/SmoothScrollProvider";
+import CustomCursor from "@/components/CustomCursor";
+import ParticleBackground from "@/components/ParticleBackground";
 import { LanguageProvider } from "@/context/LanguageContext";
 
 export default function RootLayout({
@@ -64,8 +53,12 @@ export default function RootLayout({
     <html lang="es">
       <body>
         <LanguageProvider>
-          {children}
-          <Chatbot />
+          <SmoothScrollProvider>
+            <CustomCursor />
+            <ParticleBackground />
+            {children}
+            <Chatbot />
+          </SmoothScrollProvider>
         </LanguageProvider>
       </body>
     </html>
