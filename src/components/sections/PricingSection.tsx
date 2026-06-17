@@ -1,105 +1,113 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { Check, Headset } from "lucide-react";
 import styles from "./PricingSection.module.css";
-import { useLanguage } from "@/context/LanguageContext";
-import { translations } from "@/data/translations";
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i: number) => ({ 
-    opacity: 1, y: 0, 
-    transition: { delay: i * 0.1, duration: 0.4 } 
-  })
-};
+const plans = [
+    {
+        name: "Plan Emprendedor",
+        price: "350",
+        desc: "Ideal para nuevos proyectos que buscan establecer su presencia online.",
+        features: [
+            "Página web One Page informativa",
+            "Registro de dominio incluido",
+            "Hosting básico + CPanel",
+            "Certificado SSL",
+            "1 correo corporativo",
+        ],
+    },
+    {
+        name: "Plan Profesional",
+        price: "650",
+        desc: "Para empresas que requieren mayor comunicación y presencia.",
+        popular: true,
+        features: [
+            "Sitio web multi-página (5 secciones)",
+            "Registro de dominio incluido",
+            "Hosting de alto rendimiento",
+            "Certificado SSL",
+            "Hasta 5 correos corporativos",
+        ],
+    },
+    {
+        name: "Plan Business Plus",
+        price: "1500",
+        desc: "Solución completa para E-commerce o gestión empresarial.",
+        features: [
+            "Web avanzada con E-commerce",
+            "Integración con otros sistemas",
+            "Registro de dominio + Hosting premium",
+            "Certificado SSL",
+            "Hasta 20 correos corporativos",
+        ],
+    },
+];
 
 export default function PricingSection() {
-    const { language } = useLanguage();
-    const t = translations[language].pricing;
-
     return (
         <section id="planes" className={styles.pricing}>
             <div className="container">
-                <motion.div
-                    className={styles.header}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4 }}
-                >
-                    <h2 className={styles.title}>{t.title}</h2>
-                    <p className={styles.subtitle}>{t.subtitle}</p>
-                </motion.div>
+                <div className={`${styles.header} scroll-fade-up`}>
+                    <span className={styles.badge}>
+                        <span className={styles.badgeLine} />
+                        Ofertas
+                    </span>
+                    <h2 className={styles.title}>
+                        Planes <span className={styles.highlight}>Especiales</span>
+                    </h2>
+                    <p className={styles.subtitle}>
+                        Soluciones diseñadas para impulsar tu negocio al siguiente nivel.
+                    </p>
+                </div>
 
                 <div className={styles.grid}>
-                    {t.plans.map((plan: { name: string; price: string; description: string; features: string[] }, index: number) => (
-                        <motion.div
+                    {plans.map((plan, i) => (
+                        <div
                             key={plan.name}
-                            custom={index}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true }}
-                            variants={cardVariants}
-                            className={`${styles.card} ${index === 1 ? styles.popular : ""}`}
-                            whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                            className={`${styles.card} ${plan.popular ? styles.popular : ""} scroll-scale stagger-${i + 1}`}
                         >
-                            {index === 1 && <span className={styles.popularBadge}>{t.popularBadge}</span>}
+                            {plan.popular && <span className={styles.popularBadge}>Más Popular</span>}
                             <h3 className={styles.planName}>{plan.name}</h3>
                             <div className={styles.priceWrapper}>
                                 <span className={styles.currency}>$</span>
                                 <span className={styles.price}>{plan.price}</span>
-                                <span className={styles.period}>{t.period}</span>
+                                <span className={styles.period}>inversión única</span>
                             </div>
-                            <p className={styles.planDescription}>{plan.description}</p>
+                            <p className={styles.desc}>{plan.desc}</p>
                             <ul className={styles.features}>
-                                {plan.features.map((feature: string, i: number) => (
-                                    <li key={i} className={styles.featItem}>
+                                {plan.features.map((f, j) => (
+                                    <li key={j} className={styles.featItem}>
                                         <Check size={18} className={styles.check} />
-                                        {feature}
+                                        {f}
                                     </li>
                                 ))}
                             </ul>
-                            <button
-                                onClick={() => {
-                                    const message = `${t.ctaMessage} ${plan.name}`;
-                                    window.dispatchEvent(new CustomEvent('chatbot:send', { detail: { message } }));
-                                }}
-                                className={styles.selectBtn}
-                            >
-                                {t.cta}
-                            </button>
-                        </motion.div>
+                            <button className={styles.cta}>Solicitar</button>
+                        </div>
                     ))}
                 </div>
 
-                <motion.div
-                    className={styles.supportSection}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: 0.2 }}
-                >
+                <div className={`${styles.support} scroll-fade-up`}>
                     <div className={styles.supportCard}>
-                        <div className={styles.supportContent}>
-                            <div className={styles.supportInfo}>
-                                <div className={styles.supportIcon}>
-                                    <Headset size={36} />
-                                </div>
-                                <div>
-                                    <h3 className={styles.supportTitle}>{t.support.title}</h3>
-                                    <p className={styles.supportText}>{t.support.text}</p>
-                                </div>
+                        <div className={styles.supportInfo}>
+                            <div className={styles.supportIcon}>
+                                <Headset size={28} />
                             </div>
-                            <div className={styles.supportPricing}>
-                                <span className={styles.supportLabel}>{t.support.label}</span>
-                                <span className={styles.supportRange}>{t.support.range}</span>
-                                <span className={styles.supportNote}>{t.support.note}</span>
+                            <div>
+                                <h3 className={styles.supportTitle}>Gestión y Soporte Técnico</h3>
+                                <p className={styles.supportText}>
+                                    En Adriel&apos;s Systems nos encargamos de que tu plataforma siempre esté operativa.
+                                </p>
                             </div>
                         </div>
+                        <div className={styles.supportPrice}>
+                            <span className={styles.supportLabel}>Tarifa Mensual</span>
+                            <span className={styles.supportRange}>$30 – $200</span>
+                            <span className={styles.supportNote}>Escalable según complejidad</span>
+                        </div>
                     </div>
-                </motion.div>
+                </div>
             </div>
         </section>
     );

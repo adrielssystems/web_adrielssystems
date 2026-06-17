@@ -1,148 +1,186 @@
 .about {
-    padding: 60px 0;
-    background-color: hsl(var(--bg-dark));
+    padding: 100px 0;
     position: relative;
-    overflow: hidden;
 }
-
-@media (min-width: 768px) { .about { padding: 100px 0; } }
 
 .grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 4rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
     align-items: center;
 }
-@media (min-width: 1024px) { .grid { grid-template-columns: 1fr 1fr; } }
 
-.sectionBadge {
-    color: hsl(var(--primary));
-    font-weight: bold;
+/* Lado izquierdo - texto */
+.textSide {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.badge {
+    color: #00f2ff;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 0.9rem;
-    margin-bottom: 1rem;
-    display: block;
+    letter-spacing: 0.15em;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.badgeLine {
+    width: 30px;
+    height: 1.5px;
+    background: #00f2ff;
+    opacity: 0.5;
 }
 
 .title {
-    font-size: 1.75rem;
-    margin-bottom: 1rem;
-    line-height: 1.2;
-    padding: 0 1rem;
+    font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+    line-height: 1.15;
 }
-@media (min-width: 640px) { .title { font-size: 2rem; padding: 0; } }
-@media (min-width: 768px) { .title { font-size: 2.5rem; margin-bottom: 1.5rem; } }
 
-.highlight { color: hsl(var(--primary)); }
+.highlight {
+    background: linear-gradient(135deg, #00f2ff, #0070f3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
 
-.description {
-    color: hsl(var(--text-muted));
+.desc {
+    color: rgba(255, 255, 255, 0.55);
     line-height: 1.8;
-    margin-bottom: 2rem;
     font-size: 0.95rem;
-    padding: 0 1rem;
-}
-@media (min-width: 640px) { .description { font-size: 1.05rem; padding: 0; } }
-@media (min-width: 768px) { .description { font-size: 1.1rem; margin-bottom: 2.5rem; } }
-
-.valuesGrid {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
+    max-width: 480px;
 }
 
-.valueItem {
-    display: flex;
-    gap: 1.5rem;
-    align-items: flex-start;
+/* Bento Grid de valores */
+.bentoGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
 }
 
-.valueIcon {
-    background: rgba(0, 242, 255, 0.1);
-    color: hsl(var(--primary));
-    width: 50px;
-    height: 50px;
+.bentoCard {
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.015);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.bentoCard:hover {
+    border-color: rgba(0, 242, 255, 0.2);
+    background: rgba(0, 242, 255, 0.03);
+    transform: translateY(-2px);
+}
+
+.bentoCardWide {
+    grid-column: span 2;
+}
+
+.bentoIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: var(--radius-md);
-    border: 1px solid rgba(0, 242, 255, 0.2);
-    box-shadow: 0 0 15px rgba(0, 242, 255, 0.1);
+    margin-bottom: 12px;
+    background: rgba(0, 242, 255, 0.08);
+    color: #00f2ff;
 }
-@media (min-width: 768px) { .valueIcon { width: 60px; height: 60px; } }
 
-.valueTitle {
-    font-size: 1.1rem;
-    margin-bottom: 0.5rem;
+.bentoTitle {
+    font-family: 'Bruno Ace SC', sans-serif;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
     color: #fff;
+    letter-spacing: 0.05em;
 }
 
-.valueText {
-    color: hsl(var(--text-muted));
-    font-size: 0.95rem;
+.bentoText {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.45);
+    line-height: 1.5;
 }
 
-.imageContent { position: relative; }
-
-.imageWrapper {
+/* Lado derecho - video y floating card */
+.mediaSide {
     position: relative;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
 
-.mainImage {
+.videoWrapper {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.video {
     width: 100%;
     height: auto;
     min-height: 400px;
     display: block;
     object-fit: cover;
-    filter: grayscale(0.3);
-    transition: var(--transition-smooth);
+    filter: grayscale(0.3) brightness(0.8);
+    transition: filter 0.5s ease;
 }
 
-.imageWrapper:hover .mainImage {
-    filter: grayscale(0);
-    transform: scale(1.05);
+.videoWrapper:hover .video {
+    filter: grayscale(0) brightness(1);
 }
 
-.imageOverlay {
+.videoOverlay {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.5));
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
 }
 
 .floatingCard {
     position: absolute;
-    bottom: 2rem;
-    right: 2rem;
-    background: hsl(var(--primary));
-    padding: 1.5rem;
-    border-radius: var(--radius-md);
+    bottom: -20px;
+    left: -20px;
+    background: linear-gradient(135deg, #0070f3, #0050b3);
+    padding: 24px 28px;
+    border-radius: 16px;
     color: #fff;
     text-align: center;
-    box-shadow: 0 10px 30px var(--primary-glow);
-    animation: float 3s ease-in-out infinite;
+    box-shadow: 0 16px 40px rgba(0, 112, 243, 0.4);
+    animation: floatY 3s ease-in-out infinite;
 }
 
 .cardNumber {
     display: block;
-    font-size: 2.5rem;
-    font-weight: bold;
     font-family: 'Bruno Ace SC', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
 }
 
 .cardLabel {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     text-transform: uppercase;
-    font-weight: 600;
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+    margin-top: 4px;
 }
 
-@keyframes float {
+@keyframes floatY {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    50% { transform: translateY(-8px); }
+}
+
+@media (max-width: 1024px) {
+    .grid { grid-template-columns: 1fr; gap: 40px; }
+    .floatingCard { bottom: -20px; left: 20px; }
+}
+
+@media (max-width: 640px) {
+    .bentoGrid { grid-template-columns: 1fr; }
+    .bentoCardWide { grid-column: span 1; }
 }

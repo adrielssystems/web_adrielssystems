@@ -1,75 +1,54 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { Shield, Rocket, Star } from "lucide-react";
 import styles from "./AboutSection.module.css";
-import { useLanguage } from "@/context/LanguageContext";
-import { translations } from "@/data/translations";
-
-const icons = [Shield, Rocket, Star];
-
-const fadeInLeft = {
-  hidden: { opacity: 0, x: -40 },
-  visible: (i: number) => ({ opacity: 1, x: 0, transition: { delay: i * 0.1, duration: 0.5 } })
-};
 
 export default function AboutSection() {
-    const { language } = useLanguage();
-    const t = translations[language].about;
-
     return (
         <section id="nosotros" className={styles.about}>
             <div className="container">
                 <div className={styles.grid}>
-                    <motion.div
-                        initial={{ opacity: 0, x: -30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, margin: "-80px" }}
-                        transition={{ duration: 0.5 }}
-                    >
-                        <span className={styles.sectionBadge}>{t.badge}</span>
-                        <h2 className={styles.title}>{t.title}</h2>
-                        <p className={styles.description}>{t.description}</p>
+                    <div className={`${styles.textSide} scroll-fade-up`}>
+                        <span className={styles.badge}>
+                            <span className={styles.badgeLine} />
+                            Sobre Nosotros
+                        </span>
+                        <h2 className={styles.title}>
+                            Más de 20 Años<br />
+                            <span className={styles.highlight}>Liderando el Mercado</span>
+                        </h2>
+                        <p className={styles.desc}>
+                            Adriel's Systems nació con la visión de simplificar la tecnología para las empresas. 
+                            Hoy somos un referente internacional en soluciones de infraestructura, desarrollo y automatización, 
+                            ayudando a cientos de clientes a escalar sus negocios en la era digital.
+                        </p>
 
-                        <div className={styles.valuesGrid}>
-                            {t.values.map((value: { title: string; description: string }, index: number) => {
-                                const Icon = icons[index];
-                                return (
-                                    <motion.div
-                                        key={index}
-                                        className={styles.valueItem}
-                                        custom={index}
-                                        initial="hidden"
-                                        whileInView="visible"
-                                        viewport={{ once: true }}
-                                        variants={fadeInLeft}
-                                    >
-                                        <div className={styles.valueIcon}>
-                                            <Icon size={24} />
-                                        </div>
-                                        <div>
-                                            <h4 className={styles.valueTitle}>{value.title}</h4>
-                                            <p className={styles.valueText}>{value.description}</p>
-                                        </div>
-                                    </motion.div>
-                                );
-                            })}
+                        <div className={styles.bentoGrid}>
+                            <div className={`${styles.bentoCard} scroll-scale stagger-1`}>
+                                <div className={styles.bentoIcon}><Shield size={20} /></div>
+                                <h3 className={styles.bentoTitle}>Tranquilidad y Seguridad</h3>
+                                <p className={styles.bentoText}>Protegemos tu infraestructura con los más altos estándares.</p>
+                            </div>
+                            <div className={`${styles.bentoCard} scroll-scale stagger-2`}>
+                                <div className={styles.bentoIcon}><Rocket size={20} /></div>
+                                <h3 className={styles.bentoTitle}>Innovación Constante</h3>
+                                <p className={styles.bentoText}>Implementamos las últimas tecnologías para mantenerte a la vanguardia.</p>
+                            </div>
+                            <div className={`${styles.bentoCard} ${styles.bentoCardWide} scroll-scale stagger-3`}>
+                                <div className={styles.bentoIcon}><Star size={20} /></div>
+                                <h3 className={styles.bentoTitle}>Éxito del Cliente</h3>
+                                <p className={styles.bentoText}>Tu crecimiento es nuestro principal objetivo y motor. Cada solución está diseñada pensando en tus resultados.</p>
+                            </div>
                         </div>
-                    </motion.div>
+                    </div>
 
-                    <motion.div
-                        className={styles.imageContent}
-                        initial={{ opacity: 0, x: 30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, margin: "-80px" }}
-                        transition={{ duration: 0.5 }}
-                    >
-                        <div className={styles.imageWrapper}>
-                            <div className={styles.imageOverlay}></div>
+                    <div className={`${styles.mediaSide} scroll-slide-right`}>
+                        <div className={styles.videoWrapper}>
+                            <div className={styles.videoOverlay} />
                             <video
                                 src="/server.mp4"
-                                className={styles.mainImage}
+                                className={styles.video}
                                 autoPlay
                                 loop
                                 muted
@@ -77,10 +56,10 @@ export default function AboutSection() {
                             />
                         </div>
                         <div className={styles.floatingCard}>
-                            <span className={styles.cardNumber}>{t.years}</span>
-                            <span className={styles.cardLabel}>{t.yearsLabel}</span>
+                            <span className={styles.cardNumber}>20+</span>
+                            <span className={styles.cardLabel}>Años de Experiencia</span>
                         </div>
-                    </motion.div>
+                    </div>
                 </div>
             </div>
         </section>

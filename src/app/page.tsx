@@ -1,5 +1,7 @@
 import Navbar from "@/components/layout/Navbar";
 import HeroSection from "@/components/sections/HeroSection";
+import TechMarquee from "@/components/sections/TechMarquee";
+import StatsSection from "@/components/sections/StatsSection";
 import AboutSection from "@/components/sections/AboutSection";
 import ServicesSection from "@/components/sections/ServicesSection";
 import PricingSection from "@/components/sections/PricingSection";
@@ -12,6 +14,8 @@ export default function Home() {
     <main>
       <Navbar />
       <HeroSection />
+      <TechMarquee />
+      <StatsSection />
       <AboutSection />
       <ServicesSection />
       <PricingSection />
