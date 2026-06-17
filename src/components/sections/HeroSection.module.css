@@ -40,13 +40,8 @@
 }
 
 @keyframes moveBlob {
-    0% {
-        transform: translate(-20%, -20%) rotate(0deg);
-    }
-
-    100% {
-        transform: translate(120%, 120%) rotate(360deg);
-    }
+    0% { transform: translate(-20%, -20%) rotate(0deg); }
+    100% { transform: translate(120%, 120%) rotate(360deg); }
 }
 
 .overlay {
@@ -88,7 +83,6 @@
     max-width: 900px;
     margin: 0 auto;
     gap: 2.5rem;
-    /* Increased gap for better spacing */
 }
 
 .brandTitle {
@@ -104,13 +98,13 @@
     -webkit-text-fill-color: transparent;
     animation: shine 5s linear infinite;
     position: relative;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
 
 @keyframes shine {
-    to {
-        background-position: 200% center;
-    }
+    to { background-position: 200% center; }
 }
 
 .badge {
@@ -128,28 +122,27 @@
     backdrop-filter: blur(5px);
 }
 
+/* Kinetic Typography - each letter animates */
 .title {
     font-size: 1.75rem;
-    /* Reducido para móviles */
     line-height: 1.2;
     margin-bottom: 1rem;
     color: #fff;
     padding: 0 1rem;
-    /* Padding lateral para móviles */
+}
+
+.titleWord {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(40px) rotateX(-20deg);
+    /* Will be animated by GSAP */
 }
 
 @media (min-width: 640px) {
-    .title {
-        font-size: 3rem;
-        padding: 0;
-    }
+    .title { font-size: 3rem; padding: 0; }
 }
-
 @media (min-width: 768px) {
-    .title {
-        font-size: 4.5rem;
-        margin-bottom: 1.5rem;
-    }
+    .title { font-size: 4.5rem; margin-bottom: 1.5rem; }
 }
 
 .highlight {
@@ -166,12 +159,8 @@
     padding: 0 1.5rem;
     opacity: 0.8;
 }
-
 @media (min-width: 640px) {
-    .subtitle {
-        font-size: 1.1rem;
-        padding: 0;
-    }
+    .subtitle { font-size: 1.1rem; padding: 0; }
 }
 
 .ctaWrapper {
@@ -180,17 +169,15 @@
     gap: 1rem;
     justify-content: center;
     margin-top: 1rem;
-    /* Extra breathing space for buttons */
 }
-
 @media (min-width: 640px) {
-    .ctaWrapper {
-        flex-direction: row;
-        gap: 1.5rem;
-    }
+    .ctaWrapper { flex-direction: row; gap: 1.5rem; }
 }
 
+/* Micro-delight: botón con brillo al hover */
 .primaryBtn {
+    position: relative;
+    overflow: hidden;
     padding: 1rem 3rem;
     background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
     color: #fff;
@@ -205,6 +192,22 @@
     cursor: pointer;
 }
 
+.primaryBtn::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+    transform: rotate(45deg) translateX(-100%);
+    transition: transform 0.6s;
+}
+
+.primaryBtn:hover::after {
+    transform: rotate(45deg) translateX(100%);
+}
+
 .primaryBtn:hover {
     transform: translateY(-5px) scale(1.05);
     box-shadow: 0 12px 40px rgba(0, 242, 255, 0.4);
@@ -212,6 +215,8 @@
 }
 
 .secondaryBtn {
+    position: relative;
+    overflow: hidden;
     padding: 1rem 3rem;
     background: transparent;
     border: 2px solid rgba(255, 255, 255, 0.2);

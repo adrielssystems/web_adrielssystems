@@ -2,46 +2,107 @@
 
 import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle, Shield, Rocket, Star } from "lucide-react";
+import { Shield, Rocket, Star } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./AboutSection.module.css";
 import { useLanguage } from "@/context/LanguageContext";
 import { translations } from "@/data/translations";
 
-const iconMap = {
-    shield: Shield,
-    rocket: Rocket,
-    star: Star,
-};
+const icons = [Shield, Rocket, Star];
 
 export default function AboutSection() {
     const { language } = useLanguage();
     const t = translations[language].about;
-    const sectionRef = useRef(null);
-    const floatingRef = useRef(null);
+    const sectionRef = useRef<HTMLElement>(null);
+    const floatingRef = useRef<HTMLDivElement>(null);
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const valuesRef = useRef<(HTMLDivElement | null)[]>([]);
 
     useEffect(() => {
         gsap.registerPlugin(ScrollTrigger);
         const ctx = gsap.context(() => {
-            // Parallax suave en la tarjeta flotante
+            // === 1. CINEMATIC SCROLLYTELLING: cada valor se revela como escena ===
+            valuesRef.current.forEach((el, i) => {
+                if (!el) return;
+                gsap.fromTo(el,
+                    { 
+                        opacity: 0, 
+                        x: -60, 
+                        scale: 0.9,
+                        filter: "blur(2px)"
+                    },
+                    {
+                        opacity: 1,
+                        x: 0,
+                        scale: 1,
+                        filter: "blur(0px)",
+                        duration: 0.8,
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: el,
+                            start: "top 85%",
+                            end: "top 55%",
+                            scrub: 1.5,
+                        }
+                    }
+                );
+            });
+
+            // === 2. PARALLAX MULTI-CAPA: floating card se mueve con scroll ===
             if (floatingRef.current) {
                 gsap.to(floatingRef.current, {
-                    y: -30,
+                    y: -60,
+                    x: 20,
+                    rotation: -3,
+                    scale: 1.1,
                     scrollTrigger: {
                         trigger: sectionRef.current,
                         start: "top bottom",
                         end: "bottom top",
-                        scrub: 1.5,
+                        scrub: 2,
                     }
                 });
             }
+
+            // === 3. MICRO-DELIGHT: el video cambia de brillo con scroll ===
+            if (videoRef.current) {
+                gsap.to(videoRef.current, {
+                    filter: "grayscale(0) brightness(1.1)",
+                    scrollTrigger: {
+                        trigger: sectionRef.current,
+                        start: "top 70%",
+                        end: "top 30%",
+                        scrub: 1,
+                    }
+                });
+            }
+
+            // === 4. STOP MOTION en la tarjeta flotante (se ilumina al entrar) ===
+            if (floatingRef.current) {
+                gsap.fromTo(floatingRef.current,
+                    { 
+                        boxShadow: "0 0 0px rgba(0, 112, 243, 0)",
+                        scale: 0.85,
+                    },
+                    {
+                        boxShadow: "0 20px 60px rgba(0, 112, 243, 0.5), 0 0 100px rgba(0, 242, 255, 0.2)",
+                        scale: 1,
+                        duration: 0.8,
+                        scrollTrigger: {
+                            trigger: floatingRef.current,
+                            start: "top 85%",
+                            end: "top 60%",
+                            scrub: 1,
+                        }
+                    }
+                );
+            }
+
         }, sectionRef);
 
         return () => ctx.revert();
     }, []);
-
-    const icons = [Shield, Rocket, Star];
 
     return (
         <section id="nosotros" className={styles.about} ref={sectionRef}>
@@ -54,37 +115,26 @@ export default function AboutSection() {
                         transition={{ duration: 0.6 }}
                     >
                         <span className={styles.sectionBadge}>{t.badge}</span>
-                        <h2 className={styles.title}>
-                            {t.title}
-                        </h2>
-                        <p className={styles.description}>
-                            {t.description}
-                        </p>
+                        <h2 className={styles.title}>{t.title}</h2>
+                        <p className={styles.description}>{t.description}</p>
 
                         <div className={styles.valuesGrid}>
-                            {t.values.map((value, index) => {
+                            {t.values.map((value: { title: string; description: string }, index: number) => {
                                 const Icon = icons[index];
                                 return (
-                                    <motion.div
+                                    <div
                                         key={index}
                                         className={styles.valueItem}
-                                        initial={{ opacity: 0, y: 20 }}
-                                        whileInView={{ opacity: 1, y: 0 }}
-                                        viewport={{ once: true }}
-                                        transition={{ delay: index * 0.1, duration: 0.5 }}
+                                        ref={(el) => { valuesRef.current[index] = el; }}
                                     >
                                         <div className={styles.valueIcon}>
                                             <Icon size={24} />
                                         </div>
                                         <div>
-                                            <h4 className={styles.valueTitle}>
-                                                {value.title}
-                                            </h4>
-                                            <p className={styles.valueText}>
-                                                {value.description}
-                                            </p>
+                                            <h4 className={styles.valueTitle}>{value.title}</h4>
+                                            <p className={styles.valueText}>{value.description}</p>
                                         </div>
-                                    </motion.div>
+                                    </div>
                                 );
                             })}
                         </div>
@@ -100,6 +150,7 @@ export default function AboutSection() {
                         <div className={styles.imageWrapper}>
                             <div className={styles.imageOverlay}></div>
                             <video
+                                ref={videoRef}
                                 src="/server.mp4"
                                 className={styles.mainImage}
                                 autoPlay

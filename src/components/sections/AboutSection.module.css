@@ -5,11 +5,7 @@
     overflow: hidden;
 }
 
-@media (min-width: 768px) {
-    .about {
-        padding: 100px 0;
-    }
-}
+@media (min-width: 768px) { .about { padding: 100px 0; } }
 
 .grid {
     display: grid;
@@ -17,12 +13,7 @@
     gap: 4rem;
     align-items: center;
 }
-
-@media (min-width: 1024px) {
-    .grid {
-        grid-template-columns: 1fr 1fr;
-    }
-}
+@media (min-width: 1024px) { .grid { grid-template-columns: 1fr 1fr; } }
 
 .sectionBadge {
     color: hsl(var(--primary));
@@ -40,24 +31,10 @@
     line-height: 1.2;
     padding: 0 1rem;
 }
+@media (min-width: 640px) { .title { font-size: 2rem; padding: 0; } }
+@media (min-width: 768px) { .title { font-size: 2.5rem; margin-bottom: 1.5rem; } }
 
-@media (min-width: 640px) {
-    .title {
-        font-size: 2rem;
-        padding: 0;
-    }
-}
-
-@media (min-width: 768px) {
-    .title {
-        font-size: 2.5rem;
-        margin-bottom: 1.5rem;
-    }
-}
-
-.highlight {
-    color: hsl(var(--primary));
-}
+.highlight { color: hsl(var(--primary)); }
 
 .description {
     color: hsl(var(--text-muted));
@@ -66,20 +43,8 @@
     font-size: 0.95rem;
     padding: 0 1rem;
 }
-
-@media (min-width: 640px) {
-    .description {
-        font-size: 1.05rem;
-        padding: 0;
-    }
-}
-
-@media (min-width: 768px) {
-    .description {
-        font-size: 1.1rem;
-        margin-bottom: 2.5rem;
-    }
-}
+@media (min-width: 640px) { .description { font-size: 1.05rem; padding: 0; } }
+@media (min-width: 768px) { .description { font-size: 1.1rem; margin-bottom: 2.5rem; } }
 
 .valuesGrid {
     display: flex;
@@ -105,13 +70,7 @@
     border: 1px solid rgba(0, 242, 255, 0.2);
     box-shadow: 0 0 15px rgba(0, 242, 255, 0.1);
 }
-
-@media (min-width: 768px) {
-    .valueIcon {
-        width: 60px;
-        height: 60px;
-    }
-}
+@media (min-width: 768px) { .valueIcon { width: 60px; height: 60px; } }
 
 .valueTitle {
     font-size: 1.1rem;
@@ -124,9 +83,7 @@
     font-size: 0.95rem;
 }
 
-.imageContent {
-    position: relative;
-}
+.imageContent { position: relative; }
 
 .imageWrapper {
     position: relative;
@@ -186,13 +143,6 @@
 }
 
 @keyframes float {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-10px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
 }
