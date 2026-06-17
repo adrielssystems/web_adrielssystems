@@ -1,8 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React, { useState, useEffect } from "react";
 import styles from "./Navbar.module.css";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -17,27 +15,11 @@ export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
     const { language, toggleLanguage } = useLanguage();
     const t = translations[language].navbar;
-    const navRef = useRef(null);
 
     useEffect(() => {
-        gsap.registerPlugin(ScrollTrigger);
         const handleScroll = () => setIsScrolled(window.scrollY > 50);
         window.addEventListener("scroll", handleScroll, { passive: true });
-        const handleResize = () => ScrollTrigger.refresh();
-        window.addEventListener("resize", handleResize);
-        return () => {
-            window.removeEventListener("scroll", handleScroll);
-            window.removeEventListener("resize", handleResize);
-        };
-    }, []);
-
-    useEffect(() => {
-        if (navRef.current) {
-            gsap.fromTo(navRef.current,
-                { y: -30, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }
-            );
-        }
+        return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
     useEffect(() => {
@@ -50,7 +32,7 @@ export default function Navbar() {
     }, [menuOpen]);
 
     return (
-        <nav ref={navRef} className={`${styles.navbar} ${isScrolled ? styles.scrolled : ""}`}>
+        <nav className={`${styles.navbar} ${isScrolled ? styles.scrolled : ""}`}>
             <div className={`container ${styles.navContainer}`}>
                 <Link href="#inicio" className={styles.logo} onClick={() => setMenuOpen(false)}>
                     <Image
@@ -112,7 +94,7 @@ export default function Navbar() {
                             initial={{ x: "100%" }}
                             animate={{ x: 0 }}
                             exit={{ x: "100%" }}
-                            transition={{ type: "tween", duration: 0.3, ease: "easeOut" }}
+                            transition={{ type: "tween", duration: 0.25, ease: "easeOut" }}
                         >
                             <div className={styles.drawerHeader}>
                                 <span className={styles.drawerTitle}>Menu</span>
@@ -125,12 +107,12 @@ export default function Navbar() {
                                 </button>
                             </div>
                             <div className={styles.drawerLinks}>
-                                {t.items.map((link, idx) => (
+                                {t.items.map((link: { name: string; href: string }, idx: number) => (
                                     <motion.div
                                         key={link.name}
                                         initial={{ opacity: 0, x: 20 }}
                                         animate={{ opacity: 1, x: 0 }}
-                                        transition={{ delay: idx * 0.05 }}
+                                        transition={{ delay: idx * 0.03 }}
                                     >
                                         <Link
                                             href={link.href}

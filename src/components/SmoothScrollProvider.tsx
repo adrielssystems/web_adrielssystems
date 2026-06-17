@@ -2,40 +2,25 @@
 
 import { useEffect, useRef } from "react";
 import Lenis from "@studio-freight/lenis";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export default function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
-  const lenisRef = useRef<Lenis | null>(null);
-
   useEffect(() => {
-    // Register GSAP ScrollTrigger
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Initialize Lenis for smooth scrolling
+    // Lenis con configuración ligera - sin acoplar a GSAP
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.0,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 0.8,
-      touchMultiplier: 0.6,
-    });
-    lenisRef.current = lenis;
-
-    // Connect Lenis with GSAP
-    lenis.on("scroll", () => {
-      ScrollTrigger.update();
+      wheelMultiplier: 0.7,
+      touchMultiplier: 0.5,
     });
 
-    gsap.ticker.add((time: number) => {
-      lenis.raf(time * 1000);
-    });
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      lenis.destroy();
-      gsap.ticker.lagSmoothing(1);
+    const raf = (time: number) => {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
     };
+    requestAnimationFrame(raf);
+
+    return () => lenis.destroy();
   }, []);
 
   return <>{children}</>;
